@@ -1,0 +1,4 @@
+interface:
+  display_name: "LocalShare"
+  short_description: "用 LocalShare 暫時公開本機資料夾或網站"
+  default_prompt: "Use $localshare to verify the app and share a local folder temporarily."
