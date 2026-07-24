@@ -97,6 +97,7 @@ dmg: test
 	cp README.md $(BUILD_DIR)/dmg-root/使用說明.md
 	rm -f $(DIST_DIR)/$(APP_NAME)-$(VERSION)-macOS.dmg
 	hdiutil create -volname "LocalShare $(VERSION)" -srcfolder $(BUILD_DIR)/dmg-root -size 200m -ov -format UDZO $(DIST_DIR)/$(APP_NAME)-$(VERSION)-macOS.dmg
+	cd $(DIST_DIR) && shasum -a 256 $(APP_NAME)-$(VERSION)-macOS.dmg > $(APP_NAME)-$(VERSION)-macOS.dmg.sha256
 	@echo "Built $(DIST_DIR)/$(APP_NAME)-$(VERSION)-macOS.dmg"
 
 notarize: dmg
